@@ -3,32 +3,29 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Rental API · Test console</title>
+  <title>Online Rental Service</title>
   <link rel="stylesheet" href="styles.css">
-  <script src="app.js" defer></script>
+  <script type="module" src="app.js"></script>
 </head>
 <body>
-  <main>
-    <header><span class="badge">ONLINE RENTAL SERVICE</span><h1>API test console</h1><p>Explore users, items, and rentals. Requests use your running API and modify its database.</p></header>
-    <div class="workspace">
-      <section aria-labelledby="request-title">
-        <h2 id="request-title">Request</h2>
-        <form id="request-form">
-          <label for="operation">Operation</label>
-          <select id="operation"></select>
-          <div id="id-field" hidden><label for="record-id">Record ID</label><input id="record-id" type="number" min="1" step="1" value="1"></div>
-          <p id="endpoint" class="endpoint"></p>
-          <div id="body-field" hidden><label for="request-body">JSON body</label><textarea id="request-body" rows="12" spellcheck="false" aria-describedby="body-help"></textarea><small id="body-help">Edit sample values and use IDs from your database. Rental due dates are exclusive.</small></div>
-          <button id="send" type="submit">Send request →</button>
-        </form>
-      </section>
-      <section aria-labelledby="response-title">
-        <h2 id="response-title">Response</h2>
-        <p id="status" role="status">Ready to send a request.</p>
-        <pre id="response" tabindex="0" aria-label="Response body">Your API response will appear here.</pre>
-      </section>
+  <a class="skip" href="#content">Skip to content</a>
+  <header class="site-header">
+    <div><h1>Online Rental Service</h1><p>Manage users, items, and rentals.</p></div>
+    <span id="connection" class="connection">Connecting…</span>
+  </header>
+  <main id="content">
+    <nav aria-label="Sections"><a href="#users">Users</a><a href="#items">Items</a><a href="#rentals">Rentals</a></nav>
+    <div class="page-heading">
+      <div><h2 id="page-title" tabindex="-1">Users</h2><p id="page-subtitle">The people who rent from you.</p></div>
+      <div class="heading-actions"><button id="refresh" class="secondary" type="button">Refresh</button><button id="new-record" type="button">Add user</button></div>
     </div>
-    <footer>Start with a user and an item, then create a rental using their IDs. Return the rental to make the item available again.</footer>
+    <p id="notice" class="notice" role="status" hidden></p>
+    <section id="editor" class="editor" aria-labelledby="editor-title" hidden></section>
+    <section aria-label="Records" class="panel">
+      <div class="filters"><div class="search-field"><label for="search">Search</label><input id="search" type="search" placeholder="Search users…"></div><div id="filter-field"><label for="filter">Status</label><select id="filter"><option value="all">All statuses</option></select></div><span id="record-count"></span></div>
+      <div id="records" aria-busy="true"><p class="empty">Loading records…</p></div>
+    </section>
   </main>
+  <noscript>Enable JavaScript to view users, items, and rentals.</noscript>
 </body>
 </html>

@@ -6,7 +6,8 @@
     "dev:frontend": "vite",
     "dev:backend": "mvn spring-boot:run",
     "test:backend": "mvn test",
-    "build:backend": "mvn package"
+    "build:backend": "mvn package",
+    "test:frontend": "node --test tests/frontend.test.mjs"
   },
   "devDependencies": {
     "vite": "^7.0.0"
