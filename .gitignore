@@ -1,0 +1,15 @@
+# Build output
+target/
+*.class
+*.log
+node_modules/
+
+# Local configuration and secrets
+.env
+.env.*
+!.env.example
+.idea/
+.vscode/
+*.iml
+.DS_Store
+Thumbs.db

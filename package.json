@@ -1,0 +1,14 @@
+{
+  "name": "online-rental-service",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev:frontend": "vite",
+    "dev:backend": "mvn spring-boot:run",
+    "test:backend": "mvn test",
+    "build:backend": "mvn package"
+  },
+  "devDependencies": {
+    "vite": "^7.0.0"
+  }
+}
